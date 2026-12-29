@@ -1,8 +1,13 @@
-
+import "dotenv/config";
 import { Router } from "express";
-import { generateResponse } from "../services/gemini.service";
+import { AIGateway } from "../services/gateway.service";
+import { createProvider } from "../providers/provider.factory";
 
 const router = Router();
+
+const providerName = process.env.AI_PROVIDER || "mock";
+const provider = createProvider(providerName);
+const gateway = new AIGateway(provider);
 
 router.post("/generate", async (req, res) => {
     const { prompt } = req.body ?? {};
@@ -18,11 +23,12 @@ router.post("/generate", async (req, res) => {
     }
 
     try {
-        const result = await generateResponse(prompt);
+        const result = await gateway.generate(prompt);
 
         return res.status(200).json(result);
+    } catch (error) {
+        console.error("AI provider request failed");
 
-    } catch {
         return res.status(502).json({
             error: "AI provider request failed"
         });
