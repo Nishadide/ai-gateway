@@ -1,10 +1,17 @@
-import {
+import type {
     AIProvider,
     AIResponse
 } from "../interfaces/ai-provider.interface";
 
 export class MockProvider implements AIProvider {
-    async generate(prompt: string): Promise<AIResponse> {
+
+    async generate(
+        prompt: string,
+        signal?: AbortSignal
+    ): Promise<AIResponse> {
+
+        signal?.throwIfAborted();
+
         const startTime = performance.now();
 
         return {

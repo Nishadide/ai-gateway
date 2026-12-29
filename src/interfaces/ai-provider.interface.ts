@@ -9,5 +9,8 @@ export interface AIResponse {
 }
 
 export interface AIProvider {
-    generate(prompt: string): Promise<AIResponse>;
+    generate(
+        prompt: string,
+        signal?: AbortSignal
+    ): Promise<AIResponse>;
 }

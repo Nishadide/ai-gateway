@@ -21,13 +21,21 @@ export class GeminiProvider implements AIProvider {
         this.model = model;
     }
 
-    async generate(prompt: string): Promise<AIResponse> {
+    async generate(
+    prompt: string,
+    signal?: AbortSignal
+): Promise<AIResponse> {
         const startTime = performance.now();
 
-        const response = await this.ai.interactions.create({
-            model: this.model,
-            input: prompt
-        });
+        const response = await this.ai.interactions.create(
+    {
+        model: this.model,
+        input: prompt
+    },
+    {
+        signal
+    }
+);
 
         return {
             provider: "gemini",
