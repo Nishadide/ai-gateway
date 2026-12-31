@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import aiRoutes from "./routes/ai.routes";
 import { createRagRouter } from "./routes/rag.routes";
+import { createAgentRouter } from "./routes/agent.routes";
 
 const PORT = 3000;
 
@@ -24,6 +25,8 @@ async function startServer() {
             status: "healthy"
         });
     });
+
+    app.use("/api/agent", createAgentRouter());
 
     app.listen(PORT, "127.0.0.1", () => {
         console.log(
